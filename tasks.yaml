@@ -1,0 +1,103 @@
+task_breakdown:
+  description: >
+    Break the {project_type} AI/ML project into clear, structured tasks. For each task, provide:
+    
+    **Required Fields for each task:**
+    - task_id: Unique identifier (e.g., T001, T002)
+    - task_name: Clear, concise task name
+    - description: Detailed description of what needs to be done
+    - estimated_time_hours: Estimated hours to complete
+    - required_resources: List of specific resources needed (people, tools, infrastructure)
+    - priority: Priority level (High, Medium, Low)
+    - category: Task category (Research, Development, Testing, Deployment, etc.)
+    
+    **Project Context:**
+    Project Requirements: {project_requirements}
+    Team Members: {team_members}
+    Industry: {industry}
+    
+    **Output Structure Requirements:**
+    Generate tasks organized by project phases (Research, Data, Model, UI, Deployment, Monitoring).
+    Each task must have ALL the required fields above for proper table display.
+
+  expected_output: >
+    A comprehensive list of tasks with the following structure for each task:
+    - task_id: (e.g., T001, T002, T003...)
+    - task_name: (e.g., "Setup Vector Database", "Implement RAG Pipeline")
+    - description: (detailed explanation of the task)
+    - estimated_time_hours: (numerical value in hours)
+    - required_resources: (list format: ["ML Engineer", "GPU Cluster", "Vector DB"])
+    - priority: ("High", "Medium", or "Low")
+    - category: (e.g., "Infrastructure", "Development", "Testing")
+
+time_resource_estimation:
+  description: >
+    Refine the time estimates and resource requirements for each task created in the previous step.
+    
+    **Focus on:**
+    - Accurate time estimation based on task complexity
+    - Specific resource requirements (human resources, tools, infrastructure)
+    - Consider model complexity, dataset size, and iteration cycles
+    - Account for testing, debugging, and integration time
+    
+    **Update each task with:**
+    - More precise estimated_time_hours
+    - Detailed required_resources list
+    - Appropriate priority based on project timeline
+    - Clear category classification
+
+  expected_output: >
+    Updated task list with refined estimates:
+    - Accurate estimated_time_hours for each task
+    - Comprehensive required_resources lists
+    - Risk-adjusted time estimates
+    - Priority assignments based on critical path
+    - Proper categorization for project management
+
+resource_allocation:
+  description: >
+    Create the final project plan by organizing tasks into milestones and ensuring proper resource allocation.
+    
+    **Create milestones with:**
+    - milestone_id: Unique identifier (e.g., M001, M002)
+    - milestone_name: Clear milestone name
+    - description: What the milestone achieves
+    - tasks: List of task_ids associated with this milestone
+    - target_completion_date: Estimated completion date
+    
+    **Final ProjectPlan should include:**
+    - project_name: "{project_type} Project"
+    - tasks: Complete list of all tasks with final estimates
+    - milestones: Organized milestones grouping related tasks
+    - total_estimated_hours: Sum of all task hours
+    
+    **Resource Assignment Guidelines:**
+    - Assign tasks to appropriate team members from: {team_members}
+    - Consider parallel execution possibilities
+    - Ensure resource conflicts are avoided
+    - Group related tasks into logical milestones
+
+  expected_output: >
+    Complete ProjectPlan object with:
+    
+    **Tasks structure (each task must have):**
+    - task_id: string
+    - task_name: string  
+    - description: string (optional)
+    - estimated_time_hours: float
+    - required_resources: list of strings (will be auto-converted to comma-separated)
+    - priority: string ("High"/"Medium"/"Low")
+    - category: string
+    
+    **Milestones structure (each milestone must have):**
+    - milestone_id: string
+    - milestone_name: string
+    - description: string (optional)
+    - tasks: list of task_ids (will be auto-converted to comma-separated)
+    - target_completion_date: string (optional)
+    
+    **Project summary:**
+    - project_name: string
+    - total_estimated_hours: float (sum of all tasks)
+    
+    CRITICAL: Ensure ALL tasks have valid task_ids and ALL milestones reference valid task_ids.
