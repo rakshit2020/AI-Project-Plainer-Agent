@@ -88,6 +88,9 @@ crew = Crew(
   verbose=True
 )
 
+
+# Provide any project details of your choice
+
 project =  'RAG Application with Interactive UI'
 industry = 'Artificial Intelligence / SaaS'
 project_objectives= 'Build a Retrieval-Augmented Generation (RAG) application with an intuitive UI for enterprise knowledge retrieval and Q&A'
@@ -123,13 +126,7 @@ formatted_output = f"""
 **Project Requirements:**
 {project_requirements}
 """
-# Display the formatted output as Markdown
-# display(Markdown(formatted_output))
 
-
-# ## Kicking off the crew
-
-# In[ ]:
 
 
 # The given Python dictionary
